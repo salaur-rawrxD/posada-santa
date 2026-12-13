@@ -211,7 +211,7 @@ body{overflow-x:clip}
 
   <section><div class="final"><span class="kicker" data-t="endK">¡Ándale!</span><h2 data-t="endT">Your posada is waiting</h2><p data-t="endP">Start in five minutes. Your family needs no account, no downloads, no cost.</p><a class="cta" href="/host" data-t="endCta" data-ev="home_cta_end">🎄 Start your gift exchange</a></div></section>
 
-  <footer><span class="veci"><img src="/assets/laveci-tree.svg" alt="" width="18" height="25"><span data-t="veci">Made with cariño by La Veci Productions</span></span><span>© 2026 Posada Santa</span><span><a href="/privacy" data-t="priv">Privacy & terms</a></span></footer>
+  <footer><span class="veci"><img src="/assets/laveci-tree.svg" alt="" width="18" height="25"><span data-t="veci">Made with cariño by La Veci Productions</span></span><span>© 2026 Posada Santa</span><span><a href="/regalos" data-t="giftShop">🎁 Gift ideas</a></span><span><a href="/privacy" data-t="priv">Privacy & terms</a></span></footer>
 </div>
 <script>
 (function(){ const p=document.getElementById("picado"), fl=["#d7372f","#2f8f4e","#f5a524","#e2337f","#f4efe4","#22a9c4"], bl=["#ff4d4d","#ffd34d","#4ddc7a","#5ac8ff","#ff6fb5"];
@@ -227,7 +227,7 @@ const ES={kick:"Gratis · Sin apps · Español e inglés",h1:"Tu intercambio nav
   f4t:"Bilingüe desde el principio",f4p:"Cada persona recibe mensajes y páginas en su idioma, español o inglés.",
   gK:"El juego",gT:"La Posada",gP:"Cinco niveles de puro relajo posadero. Esquiva chanclas voladoras, humo de chile y tías criticonas, arma combos hasta ×5 y vence a un jefe al final de cada nivel.",gCta:"🎮 Jugar ahora",
   mK:"Minijuegos",mT:"Juegos rápidos para toda la familia",m1:"Bájate hasta la posada esquivando mariachis, burros, el carrito de tamales y la chancla de la tía.",m2:"Carga la resortera y gánale los terrenos a tus tías y tíos. Nunca a la Abuelita.",m3:"Cinco niveles, cinco jefes y una tabla familiar en vivo.",m4:"Gánale al reloj, pega golpes dorados y luego agarra los dulces.",mGo:"Jugar →",
-  endK:"¡Ándale!",endT:"Tu posada te espera",endP:"Empieza en cinco minutos. Tu familia no necesita cuenta, ni descargas, ni pagar nada.",endCta:"🎄 Organiza tu intercambio",priv:"Privacidad y términos",veci:"Hecho con cariño por La Veci Productions"};
+  endK:"¡Ándale!",endT:"Tu posada te espera",endP:"Empieza en cinco minutos. Tu familia no necesita cuenta, ni descargas, ni pagar nada.",endCta:"🎄 Organiza tu intercambio",giftShop:"🎁 Ideas de regalos",priv:"Privacidad y términos",veci:"Hecho con cariño por La Veci Productions"};
 const EN={}; document.querySelectorAll("[data-t]").forEach(el=>{ if(!(el.dataset.t in EN)) EN[el.dataset.t]=el.innerHTML; });
 function returning(){ try{ const d=JSON.parse(localStorage.getItem("santa-host-v1")||"null"); if(d&&d.groups&&Object.values(d.groups).some(g=>g.setup)) return true; return !!localStorage.getItem("posada-auth-v1"); }catch(e){ return false; } }
 if(returning()){ ES.cta=ES.endCta="🎄 Abre tu intercambio"; EN.cta=EN.endCta="🎄 Open your gift exchange"; }
