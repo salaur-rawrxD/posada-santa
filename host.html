@@ -1199,4 +1199,5 @@ setTimeout(async()=>{ if(!AUTH.user()) return; if(window.__magic){ await afterLo
 addEventListener("hashchange",()=>{ const ls=findLetters(decodeURIComponent(location.hash)); if(ls.length){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} importLetters(ls); } });
 </script>
 </body>
+<script defer src="/gift-shop-promo.js"></script>
 </html>

@@ -739,4 +739,5 @@ newRun(); requestAnimationFrame(loop);
 (function demo(){ if(state==="start"&&S){ const z0=S.pz; S.pz+=.14; S.t+=.016; S.camX=Math.sin(S.t*.5)*1.2; S.px=Math.sin(S.t*.5)*1.6; while(S.nextZ<S.pz+130) genRow(); if(Math.floor(S.pz/6)!==Math.floor(z0/6)) deco(Math.floor(S.pz/6)*6+132); S.objs=S.objs.filter(o=>o.z>S.pz-BACK-2); } requestAnimationFrame(demo); })();
 </script>
 </body>
+<script defer src="/gift-shop-promo.js"></script>
 </html>

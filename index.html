@@ -155,6 +155,7 @@ body{overflow-x:clip}
   section{padding:40px 0}
 }
 
+.shopnav{background:linear-gradient(180deg,#fff0c7,#ffd36a);color:#211b2e}@media(max-width:600px){nav .navr{flex-wrap:wrap;justify-content:flex-end;gap:5px}nav .shopnav{padding:0 10px;font-size:13px}}@media(max-width:350px){nav .navr{gap:3px}nav .mybtn,nav .gamesbtn{padding:0 7px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -162,7 +163,7 @@ body{overflow-x:clip}
 <div class="picado" id="picado" aria-hidden="true"></div>
 <div class="wrap">
   <nav><a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(20 21)"><path d="M0-18 5-6 18-6 7 2 11 15 0 7-11 15-7 2-18-6-5-6z" fill="#f5a524"/><circle r="7" fill="#e2337f"/><circle r="3" fill="#fff8ec"/></g></svg><span class="lt">Posada Santa</span></a>
-    <div class="navr"><a class="mybtn" href="/host" data-t="navMine">🔑 Log in</a><a class="gamesbtn" href="/juegos" data-t="navGames">🎮 Games</a><div class="seg" role="group" aria-label="Language / Idioma"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button></div></div></nav>
+    <div class="navr"><a class="mybtn" href="/host" data-t="navMine">🔑 Log in</a><a class="gamesbtn" href="/juegos" data-t="navGames">🎮 Games</a><a class="gamesbtn shopnav" href="/regalos" data-t="navShop" data-ev="gift_shop_nav">🎁 Gifts</a><div class="seg" role="group" aria-label="Language / Idioma"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button></div></div></nav>
 
   <header class="hero">
     <div class="htxt">
@@ -218,7 +219,7 @@ body{overflow-x:clip}
   for(let i=0;i<30;i++){ const f=document.createElement("span"); if(i%2){ f.className="bulb"; f.style.setProperty("--c",bl[(i>>1)%5]); f.style.setProperty("--d",(i*.17)+"s"); } else { f.className="flag"; f.style.background=fl[(i>>1)%6]; } p.appendChild(f); } })();
 const ES={kick:"Gratis · Sin apps · Español e inglés",h1:"Tu intercambio navideño, <em>con piñata y todo.</em>",lede:"Cartas a Santa, un sorteo secreto y una piñata para descubrir a quién te tocó.",
   hint:"👆 ¡Pégale 3 veces!",doneT:"🎉 ¡Así se entera tu familia!",doneP:"Cada quien recibe su propia piñata y adentro viene a quién le va a regalar.",doneCta:"🎄 Hacerlo con mi familia",again:"↻ Otra vez",login:"¿Ya organizas uno? <a href=\"/host\">Entrar →</a>",
-  cta:"🎄 Organiza tu intercambio",cta2:"🎮 Juegos gratis",navGames:"🎮 Juegos",mAll:"🎮 Ver todos los juegos →",navMine:"🔑 Entrar",mine:"🔑 El organizador entra solo con su correo y un código, así toda la posada queda guardada y cada carta te llega a ti. Tu familia no necesita cuenta. <a href=\"/host\">¿Ya organizas uno? Entrar →</a>",tr1:"Listo en 5 minutos",tr2:"Invitaciones por WhatsApp o mensaje",tr3:"Tu familia no necesita cuenta",
+  cta:"🎄 Organiza tu intercambio",cta2:"🎮 Juegos gratis",navGames:"🎮 Juegos",navShop:"🎁 Regalos",mAll:"🎮 Ver todos los juegos →",navMine:"🔑 Entrar",mine:"🔑 El organizador entra solo con su correo y un código, así toda la posada queda guardada y cada carta te llega a ti. Tu familia no necesita cuenta. <a href=\"/host\">¿Ya organizas uno? Entrar →</a>",tr1:"Listo en 5 minutos",tr2:"Invitaciones por WhatsApp o mensaje",tr3:"Tu familia no necesita cuenta",
   howK:"Cómo funciona",howT:"Tres pasos. Cero hojas de cálculo.",s1k:"Paso 1",s1t:"Agrega a tu gente",s1p:"Escríbelos, pega una lista del grupo o escoge de tus contactos.",
   s2k:"Paso 2",s2t:"Escriben su carta a Santa",s2p:"Tallas, tres deseos y pistas, en español o inglés. Cada carta te llega solita.",
   s3k:"Paso 3",s3t:"Sortea y manda piñatas",s3p:"Un toque sortea los nombres (las parejas no se tocan entre sí). Cada quien rompe su piñata para ver a quién le compra.",
@@ -286,4 +287,5 @@ if(groups().length){ const sec=document.getElementById("mine"), hd=document.quer
 })();
 </script>
 </body>
+<script defer src="/gift-shop-promo.js"></script>
 </html>
