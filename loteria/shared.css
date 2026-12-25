@@ -1,0 +1,29 @@
+:root{--night:#1a0f2e;--night2:#2a1846;--pink:#e83e8c;--orange:#f2913d;--teal:#2fb8a8;--yellow:#f6c945;--cream:#fbf3e4;--ink:#2a1a12;--muted:#c9b8e6;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% -10%,#3b1f5e 0%,var(--night) 60%) fixed;color:var(--cream);font-family:Nunito,system-ui,sans-serif;overflow-x:hidden}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.hidden{display:none!important}
+.papel{position:fixed;top:0;left:0;right:0;height:46px;z-index:0;pointer-events:none;display:flex;gap:6px;padding:0 6px;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.papel i{flex:1;height:100%;clip-path:polygon(0 0,100% 0,100% 72%,85% 100%,70% 72%,50% 100%,30% 72%,15% 100%,0 72%);
+  -webkit-mask:radial-gradient(circle at 25% 35%,transparent 3px,#000 3.5px),radial-gradient(circle at 75% 35%,transparent 3px,#000 3.5px);
+  -webkit-mask-composite:source-in;mask-composite:intersect;animation:sway 4s ease-in-out infinite alternate}
+.papel i:nth-child(5n+1){background:var(--pink)}.papel i:nth-child(5n+2){background:var(--orange)}.papel i:nth-child(5n+3){background:var(--teal)}.papel i:nth-child(5n+4){background:var(--yellow)}.papel i:nth-child(5n){background:#8a4fd8}
+.papel i:nth-child(2n){animation-delay:-2s}
+@keyframes sway{to{transform:rotate(2deg) translateY(2px)}}
+@media(prefers-reduced-motion:reduce){.papel i{animation:none}}
+.lcard{position:relative;aspect-ratio:5/7.4;background:var(--cream);border-radius:8px;border:3px solid var(--ink);box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 0 5px var(--tint);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:var(--ink);user-select:none}
+.lcard::before{content:"";position:absolute;inset:9% 8% 22%;border-radius:4px;background:radial-gradient(circle at 50% 40%,#fff 0%,color-mix(in srgb,var(--tint) 35%,#fff) 70%)}
+.lcard .num{position:absolute;top:4%;left:7%;font:900 clamp(.55rem,1.6cqw,2rem) "Alfa Slab One",Georgia,serif;z-index:1}
+.lcard .art{position:relative;z-index:1;font-size:clamp(1.2rem,42cqw,9rem);line-height:1;margin-top:-14%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.lcard .nm{position:absolute;bottom:5%;left:4%;right:4%;text-align:center;font:400 clamp(.5rem,10.5cqw,2.4rem)/1.05 "Alfa Slab One",Georgia,serif;z-index:1;text-transform:uppercase;letter-spacing:.01em}
+.lcard{container-type:inline-size}
+.lcard .num{font-size:12cqw}
+.diag{display:inline-grid;grid-template-columns:repeat(4,1fr);gap:2px;width:38px;height:38px}
+.diag i{background:rgba(255,255,255,.18);border-radius:2px}
+.diag i.on{background:var(--yellow)}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:50;background:var(--yellow);color:#2a1a00;font-weight:900;font-size:1.15rem;padding:.7rem 1.5rem;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:toast 2.4s forwards;text-align:center;max-width:90vw}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-10px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}

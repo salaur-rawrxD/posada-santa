@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotería · Posada</title>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/loteria/shared.css">
+<style>
+.wrap{position:relative;z-index:1;max-width:1800px;margin:0 auto;padding:62px 2rem 1.5rem;min-height:100vh}
+h1{font:400 clamp(3rem,7vw,6.5rem)/.95 "Alfa Slab One",Georgia,serif;color:var(--yellow);text-shadow:4px 4px 0 var(--pink),8px 8px 0 rgba(0,0,0,.35);letter-spacing:.02em}
+.sub{color:var(--muted);font-weight:800;font-size:1.15rem;margin-top:.6rem}
+.panel{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:24px;padding:1.4rem}
+.btn{border:none;border-radius:999px;padding:1rem 2rem;font-weight:900;font-size:1.25rem;transition:transform .15s}
+.btn:hover:not(:disabled){transform:translateY(-2px) scale(1.03)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:default}
+.go{background:var(--pink);color:#fff;box-shadow:0 6px 0 #9c1f58,0 12px 30px rgba(232,62,140,.35)}
+.ghost{background:rgba(255,255,255,.1);color:var(--cream);border:1px solid var(--line)}
+
+/* lobby */
+#lobby{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2rem;align-items:start;padding-top:1.2rem}
+.join{display:flex;gap:1.6rem;align-items:center;margin-top:1.6rem}
+.qr{background:#fff;border-radius:20px;padding:14px;width:min(30vh,300px);aspect-ratio:1;flex:none;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.qr svg{width:100%;height:100%;display:block}
+.code{font:400 clamp(2.4rem,5vw,4rem)/1 "Alfa Slab One",Georgia,serif;letter-spacing:.12em;color:var(--teal)}
+.url{color:var(--muted);font-weight:800;margin-top:.5rem;word-break:break-all}
+.players{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;min-height:44px}
+.players span{background:var(--night2);border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;font-weight:900;animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+.players .none{background:none;border:none;color:var(--muted);font-weight:800;animation:none}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+h2{font:400 1.5rem "Alfa Slab One",Georgia,serif;margin-bottom:.9rem;color:var(--yellow)}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.mode{display:flex;align-items:center;gap:.9rem;text-align:left;background:rgba(255,255,255,.07);border:3px solid transparent;border-radius:18px;padding:.9rem 1rem;transition:border-color .15s,transform .15s}
+.mode:hover{transform:translateY(-2px)}
+.mode.on{border-color:var(--yellow);background:rgba(246,201,69,.12)}
+.mode b{display:block;font:400 1.25rem "Alfa Slab One",Georgia,serif}
+.mode small{color:var(--muted);font-weight:800}
+.speeds{display:flex;gap:.6rem;flex-wrap:wrap}
+.speed{background:rgba(255,255,255,.07);border:3px solid transparent;border-radius:999px;padding:.65rem 1.2rem;font-weight:900;font-size:1.05rem}
+.speed.on{border-color:var(--teal);background:rgba(47,184,168,.15)}
+.startrow{margin-top:1.6rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+
+/* game */
+#game{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:2rem;align-items:start;padding-top:.6rem}
+.big{display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.big .lcard{height:min(68vh,640px);border-width:5px;border-radius:14px;box-shadow:inset 0 0 0 5px var(--cream),inset 0 0 0 9px var(--tint),0 24px 60px rgba(0,0,0,.55)}
+.big .lcard.flip{animation:flip .55s cubic-bezier(.2,1.2,.4,1)}
+@keyframes flip{from{transform:perspective(900px) rotateY(85deg) scale(.9);opacity:.2}}
+.canto{max-width:34ch;text-align:center;font-weight:800;font-style:italic;font-size:clamp(1rem,2.2vh,1.35rem);color:var(--muted);min-height:2.6em}
+.waiting{height:min(68vh,640px);aspect-ratio:5/7.4;border:4px dashed var(--line);border-radius:14px;display:grid;place-items:center;text-align:center;color:var(--muted);font-weight:900;font-size:1.3rem;padding:1rem}
+.side{display:flex;flex-direction:column;gap:.8rem}
+.hud{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.badge{display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.08);border-radius:999px;padding:.45rem 1rem .45rem .5rem;font-weight:900;font-size:1.05rem}
+.count{font:400 1.6rem "Alfa Slab One",Georgia,serif;color:var(--yellow)}
+.ctrls{display:flex;gap:.8rem;flex-wrap:wrap}
+.recent{display:flex;gap:.6rem}
+.recent .lcard{width:clamp(48px,4.2vw,74px)}
+.recent .lcard:first-child{outline:3px solid var(--yellow);outline-offset:2px}
+.tabla{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;max-width:min(100%,84vh)}
+.tabla .lcard{aspect-ratio:1/1.08;border-width:2px;border-radius:5px;box-shadow:inset 0 0 0 2px var(--cream),inset 0 0 0 3px var(--tint)}
+.tabla .lcard.off{opacity:.16;filter:grayscale(1)}
+.tabla .lcard.last{outline:3px solid var(--yellow);outline-offset:1px}
+.tabla .lcard .nm{display:none}
+.tabla .lcard .art{margin-top:0;font-size:52cqw}
+.tabla .lcard::before{inset:12% 10%}
+.tabla .lcard .num{font-size:20cqw}
+.lbl{font-weight:900;color:var(--muted);font-size:.9rem;margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.06em}
+
+/* top bar */
+.bar{position:fixed;top:50px;right:1rem;z-index:5;display:flex;gap:.5rem}
+.bar button,.bar span{background:rgba(26,15,46,.8);border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;font-weight:900;font-size:.85rem;color:var(--cream);backdrop-filter:blur(6px)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#888;margin-right:.35rem;vertical-align:middle}
+.dot.live{background:#3ddc84}.dot.down{background:#e8573f}
+
+/* winner */
+.ov{position:fixed;inset:0;z-index:40;background:rgba(10,4,20,.85);backdrop-filter:blur(8px);display:grid;place-items:center;padding:1.5rem}
+.win{text-align:center;max-width:900px}
+.win h3{font:400 clamp(3rem,9vw,7rem)/1 "Alfa Slab One",Georgia,serif;color:var(--yellow);text-shadow:5px 5px 0 var(--pink);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.win .who{font-weight:900;font-size:clamp(1.4rem,3.4vh,2.2rem);margin:.6rem 0 1.2rem}
+.wtabla{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(44vh,400px);margin:0 auto}
+.wtabla .lcard{border-width:2px}
+.wtabla .lcard.dim{opacity:.35}
+.wtabla .lcard.hit{outline:4px solid var(--yellow);outline-offset:1px;animation:glow 1s ease-in-out infinite alternate}
+@keyframes glow{to{outline-color:var(--pink)}}
+.wbtns{display:flex;gap:1rem;justify-content:center;margin-top:1.4rem;flex-wrap:wrap}
+@media(max-width:1000px){#lobby,#game{grid-template-columns:1fr}.big .lcard,.waiting{height:52vh}}
+</style>
+</head>
+<body>
+<div class="papel" id="papel"></div>
+<canvas id="confetti"></canvas>
+<div class="bar">
+  <span id="conn"><i class="dot"></i>Conectando…</span>
+  <span id="pcount">👥 0</span>
+  <button id="muteBtn" title="Sonido">🔊</button>
+  <button id="lobbyBtn" class="hidden">⚙️ Juego</button>
+</div>
+
+<main class="wrap">
+  <!-- Lobby -->
+  <section id="lobby">
+    <div>
+      <h1>¡Lotería!</h1>
+      <div class="sub">Escanea con tu celular para recibir tu tabla</div>
+      <div class="join">
+        <div class="qr" id="qr"></div>
+        <div>
+          <div class="lbl">Código</div>
+          <div class="code" id="code">----</div>
+          <div class="url" id="url"></div>
+          <button class="btn ghost" id="newRoom" style="margin-top:1rem;font-size:.9rem;padding:.55rem 1rem">Nuevo código</button>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:1.6rem">
+        <div class="lbl">Jugadores</div>
+        <div class="players" id="players"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>¿Cómo se gana?</h2>
+      <div class="modes" id="modes"></div>
+      <h2 style="margin-top:1.4rem">Velocidad del gritón</h2>
+      <div class="speeds" id="speeds"></div>
+      <div class="startrow">
+        <button class="btn go" id="startBtn">¡Corre y se va! ▶</button>
+        <span class="sub" id="startHint" style="margin:0"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game -->
+  <section id="game" class="hidden">
+    <div class="big" id="big"></div>
+    <div class="side">
+      <div class="hud">
+        <span class="badge" id="modeBadge"></span>
+        <span class="count" id="count">0 / 54</span>
+      </div>
+      <div class="ctrls">
+        <button class="btn go" id="nextBtn">Siguiente carta ▶</button>
+        <button class="btn ghost" id="pauseBtn">⏸ Pausa</button>
+      </div>
+      <div>
+        <div class="lbl">Últimas cartas</div>
+        <div class="recent" id="recent"></div>
+      </div>
+      <div>
+        <div class="lbl">Tabla de control</div>
+        <div class="tabla" id="tabla"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="ov hidden" id="winOv"><div class="win">
+  <h3>¡LOTERÍA!</h3>
+  <div class="who" id="winWho"></div>
+  <div class="wtabla" id="winTabla"></div>
+  <div class="wbtns">
+    <button class="btn go" id="againBtn">Otra ronda ▶</button>
+    <button class="btn ghost" id="changeBtn">Cambiar juego</button>
+  </div>
+</div></div>
+
+<script src="/loteria/lib/supabase.js"></script>
+<script src="/loteria/lib/qrcode.js"></script>
+<script src="/loteria/shared.js"></script>
+<script src="/loteria/sfx.js"></script>
+<script src="/loteria/fun.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+$("papel").innerHTML = "<i></i>".repeat(16);
+const LOCAL = new URLSearchParams(location.search).has("local");
+const rid = () => Array.from({length:4}, () => "ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random()*24)]).join("");
+let H = store.get("loteria-host", null);
+if (!H || !H.room) H = { room: rid(), mode: "chorro", speed: 0, status: "lobby", deck: [], pos: 0, called: [], gameId: 1, winner: null };
+H.players = {}; // live list rebuilt from heartbeats
+const save = () => store.set("loteria-host", { ...H, players: undefined });
+let timer = null, resumeTo = null;
+
+/* ---- networking ---- */
+let net = connect();
+function connect(){
+  return Net(H.room, onMsg, s => {
+    $("conn").innerHTML = `<i class="dot ${s}"></i>${s === "live" ? "En vivo" : s === "down" ? "Sin conexión" : "Conectando…"}`;
+    if (s === "live") broadcast();
+  });
+}
+function publicState(){
+  return { gameId: H.gameId, mode: H.mode, status: H.status, called: H.called, current: H.called[H.called.length-1] || null,
+           winner: H.winner ? { name: H.winner.name, id: H.winner.id } : null };
+}
+function broadcast(){ net.send("state", publicState()); }
+setInterval(broadcast, 3000);
+function onMsg(t, p){
+  if (!p) return;
+  if (t === "join") {
+    const isNew = !H.players[p.id];
+    H.players[p.id] = { name: String(p.name||"Jugador").slice(0,20), last: Date.now() };
+    if (isNew) { Sfx.blip(); renderPlayers(); }
+    broadcast();
+  } else if (t === "hello") broadcast();
+  else if (t === "claim") claim(p);
+}
+setInterval(() => { const now = Date.now(); let ch = false;
+  for (const id in H.players) if (now - H.players[id].last > 40000) { delete H.players[id]; ch = true; }
+  if (ch) renderPlayers(); }, 5000);
+
+/* ---- lobby ---- */
+function renderLobby(){
+  const url = `${location.origin}/loteria/play?r=${H.room}${LOCAL ? "&local=1" : ""}`;
+  $("code").textContent = H.room;
+  $("url").textContent = url.replace(/^https?:\/\//, "");
+  const q = qrcode(0, "M"); q.addData(url); q.make();
+  $("qr").innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+  $("modes").innerHTML = Object.entries(MODES).map(([k,m]) => `<button class="mode ${H.mode===k?"on":""}" data-k="${k}">${modeDiagram(k)}<span><b>${m.name}</b><small>${m.desc}</small></span></button>`).join("");
+  $("modes").querySelectorAll(".mode").forEach(b => b.onclick = () => { H.mode = b.dataset.k; save(); Sfx.toggle(true); renderLobby(); broadcast(); });
+  $("speeds").innerHTML = [[0,"Manual"],[5,"5 seg"],[8,"8 seg"],[12,"12 seg"]].map(([v,l]) => `<button class="speed ${H.speed===v?"on":""}" data-v="${v}">${l}</button>`).join("");
+  $("speeds").querySelectorAll(".speed").forEach(b => b.onclick = () => { H.speed = +b.dataset.v; save(); Sfx.blip(); renderLobby(); });
+  renderPlayers();
+}
+function renderPlayers(){
+  const names = Object.values(H.players).map(p => p.name);
+  $("pcount").textContent = `👥 ${names.length}`;
+  $("players").innerHTML = names.length ? names.map(n => `<span>${esc(n)}</span>`).join("") : `<span class="none">Esperando jugadores… escaneen el código QR</span>`;
+  $("startHint").textContent = names.length ? `${names.length} jugador${names.length>1?"es":""} listo${names.length>1?"s":""}` : "";
+}
+$("newRoom").onclick = () => { H.room = rid(); H.players = {}; save(); net = connect(); renderLobby(); toast("Nuevo código: " + H.room); };
+
+/* ---- game flow ---- */
+function newGame(){
+  H.gameId = (H.gameId||0) + 1; H.deck = shuffledDeck(); H.pos = 0; H.called = []; H.winner = null; H.status = "playing";
+  save(); show("game"); renderGame(); broadcast(); Sfx.start();
+  toast(`${MODES[H.mode].name} — ¡Corre y se va!`);
+  clearTimeout(timer); timer = setTimeout(() => { next(); }, 2500);
+}
+function next(){
+  clearTimeout(timer);
+  if (H.status !== "playing" && H.status !== "paused") return;
+  if (H.pos >= H.deck.length) { toast("¡Se acabaron las cartas!"); return; }
+  const n = H.deck[H.pos++]; H.called.push(n); save();
+  renderGame(true); broadcast(); Sfx.qIn();
+  schedule();
+}
+function schedule(){
+  clearTimeout(timer);
+  if (H.status === "playing" && H.speed > 0 && H.pos < H.deck.length) timer = setTimeout(next, H.speed * 1000);
+}
+function renderGame(flip){
+  const cur = H.called[H.called.length-1];
+  $("big").innerHTML = cur ? cardHTML(cur, flip ? "flip" : "") + `<div class="canto">“${esc(CARD[cur].canto)}”</div>`
+    : `<div class="waiting">Barajando…<br>¡Prepárense!</div><div class="canto"></div>`;
+  $("modeBadge").innerHTML = `${modeDiagram(H.mode)} ${MODES[H.mode].name}`;
+  $("count").textContent = `${H.called.length} / 54`;
+  $("recent").innerHTML = H.called.slice(-7).reverse().map(n => cardHTML(n)).join("");
+  const called = new Set(H.called);
+  $("tabla").innerHTML = CARDS.map(c => cardHTML(c.n, (called.has(c.n) ? "" : "off") + (c.n === cur ? " last" : ""))).join("");
+  $("nextBtn").disabled = H.status !== "playing" && H.status !== "paused" || H.pos >= 54;
+  $("pauseBtn").textContent = H.status === "paused" ? "▶ Seguir" : "⏸ Pausa";
+  $("pauseBtn").classList.toggle("hidden", !H.speed);
+}
+function pause(){
+  if (H.status === "playing") { H.status = "paused"; clearTimeout(timer); }
+  else if (H.status === "paused") { H.status = "playing"; schedule(); }
+  save(); renderGame(); broadcast(); Sfx.blip();
+}
+function claim(p){
+  if (p.gameId !== H.gameId || !(H.status === "playing" || H.status === "paused")) return;
+  if (!Array.isArray(p.card) || p.card.length !== 16 || !Array.isArray(p.marks)) return;
+  const name = String(p.name||"Jugador").slice(0,20);
+  const hit = checkWin(H.mode, p.card, p.marks, H.called);
+  if (hit) {
+    clearTimeout(timer); H.status = "won"; H.winner = { id: p.id, name, card: p.card, marks: p.marks, hit };
+    save(); broadcast(); net.send("result", { ok: true, id: p.id, name }); showWinner(); Sfx.podium(); Confetti(260); setTimeout(() => Confetti(200), 900);
+  } else {
+    net.send("result", { ok: false, id: p.id, name });
+    toast(`🫘 ¡Falsa alarma, ${name}! Siguen jugando…`); Sfx.nobody();
+  }
+}
+function showWinner(){
+  const w = H.winner; if (!w) return;
+  $("winWho").textContent = `🏆 ${w.name} ganó con ${MODES[H.mode].name}`;
+  const hit = new Set(w.hit || []);
+  $("winTabla").innerHTML = w.card.map((n,i) => cardHTML(n, hit.has(i) ? "hit" : "dim")).join("");
+  $("winOv").classList.remove("hidden");
+}
+function show(v){
+  $("lobby").classList.toggle("hidden", v !== "lobby");
+  $("game").classList.toggle("hidden", v !== "game");
+  $("lobbyBtn").classList.toggle("hidden", v !== "game");
+  if (v === "lobby") { $("winOv").classList.add("hidden"); renderLobby(); }
+}
+$("startBtn").onclick = newGame;
+$("nextBtn").onclick = next;
+$("pauseBtn").onclick = pause;
+$("againBtn").onclick = () => { $("winOv").classList.add("hidden"); newGame(); };
+$("changeBtn").onclick = () => { clearTimeout(timer); H.status = "lobby"; save(); broadcast(); show("lobby"); };
+$("lobbyBtn").onclick = () => { clearTimeout(timer); H.status = "lobby"; save(); broadcast(); show("lobby"); Sfx.swoosh(); };
+const muteLabel = () => { $("muteBtn").textContent = Sfx.muted ? "🔇" : "🔊"; };
+$("muteBtn").onclick = () => { Sfx.setMuted(!Sfx.muted); muteLabel(); }; muteLabel();
+document.addEventListener("keydown", e => {
+  if ($("game").classList.contains("hidden")) return;
+  if (e.code === "Space" || e.key === "ArrowRight") { e.preventDefault(); next(); }
+  else if (e.key.toLowerCase() === "p") pause();
+});
+
+/* resume where we left off after a refresh */
+if (H.status === "lobby") show("lobby");
+else { show("game"); renderGame(); if (H.status === "won") showWinner(); else { if (H.status === "playing") H.status = "paused"; renderGame(); } }
+}
+</script>
+</body>
+</html>
