@@ -1,8 +1,6 @@
 /* Lotería — shared data, card rendering, win rules, and realtime transport. */
 
-/* The 54 cards: traditional names and cantos; original emoji artwork.
-   Two traditional cards that rely on ethnic caricatures (#26, #38) are swapped
-   for Posada favorites so the deck stays family-friendly. */
+/* The 54 traditional cards and cantos. Artwork: the family's own illustrated set (cards/NN.webp). */
 const CARDS = [
   [1,"El Gallo","🐓","El que le cantó a San Pedro no le volverá a cantar."],
   [2,"El Diablito","😈","Pórtate bien, cuatito, si no te lleva el coloradito."],
@@ -29,7 +27,7 @@ const CARDS = [
   [23,"La Luna","🌙","El farol de los enamorados."],
   [24,"El Cotorro","🦜","Cotorro, cotorro, saca la pata y empiézame a platicar."],
   [25,"El Borracho","🥴","¡Ah, qué borracho tan necio, ya no lo puedo aguantar!"],
-  [26,"La Piñata","🪅","Dale, dale, dale, no pierdas el tino."],
+  [26,"El Negrito","👒","El que se comió el azúcar."],
   [27,"El Corazón","❤️","No me extrañes, corazón, que regreso en el camión."],
   [28,"La Sandía","🍉","La barriga que Juan tenía era empacho de sandía."],
   [29,"El Tambor","🥁","No te arrugues, cuero viejo, que te quiero pa' tambor."],
@@ -41,7 +39,7 @@ const CARDS = [
   [35,"La Estrella","⭐","La guía de los marineros."],
   [36,"El Cazo","🍲","El caso que te hago es poco."],
   [37,"El Mundo","🌎","Este mundo es una bola, y nosotros un bolón."],
-  [38,"El Tamal","🫔","Calientitos los tamales, de rajas y de dulce."],
+  [38,"El Apache","🪶","¡Ah, Chihuahua! Cuánto apache con pantalón y huarache."],
   [39,"El Nopal","🌵","Al nopal lo van a ver nomás cuando tiene tunas."],
   [40,"El Alacrán","🦂","El que con la cola pica, le dan una paliza."],
   [41,"La Rosa","🌹","Rosita, Rosaura, ven que te quiero ahora."],
@@ -65,14 +63,12 @@ const TINTS = ["#f6c945","#e8573f","#2fa39a","#d94f8a","#6b8f3a","#3f6fc7","#e88
 const tint = n => TINTS[(n * 7) % TINTS.length];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+const cardSrc = n => `/loteria/cards/${String(n).padStart(2, "0")}.webp`;
 function cardHTML(n, cls = "") {
   const c = CARD[n]; if (!c) return "";
-  return `<div class="lcard ${cls}" data-n="${n}" style="--tint:${tint(n)}">
-    <span class="num">${n}</span>
-    <span class="art">${c.emoji}</span>
-    <span class="nm">${esc(c.name)}</span>
-  </div>`;
+  return `<div class="lcard ${cls}" data-n="${n}" style="--tint:${tint(n)}"><img src="${cardSrc(n)}" alt="${n}. ${esc(c.name)}" draggable="false" decoding="async"></div>`;
 }
+function preloadCards(){ CARDS.forEach(c => { const i = new Image(); i.src = cardSrc(c.n); }); }
 
 /* Win patterns on a 4×4 tabla (indexes 0–15, row by row). */
 const MODES = {

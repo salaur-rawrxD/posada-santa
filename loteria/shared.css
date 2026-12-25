@@ -13,14 +13,9 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .papel i:nth-child(2n){animation-delay:-2s}
 @keyframes sway{to{transform:rotate(2deg) translateY(2px)}}
 @media(prefers-reduced-motion:reduce){.papel i{animation:none}}
-.lcard{position:relative;aspect-ratio:5/7.4;background:var(--cream);border-radius:8px;border:3px solid var(--ink);box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 0 5px var(--tint);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:var(--ink);user-select:none}
-.lcard::before{content:"";position:absolute;inset:9% 8% 22%;border-radius:4px;background:radial-gradient(circle at 50% 40%,#fff 0%,color-mix(in srgb,var(--tint) 35%,#fff) 70%)}
-.lcard .num{position:absolute;top:4%;left:7%;font:900 clamp(.55rem,1.6cqw,2rem) "Alfa Slab One",Georgia,serif;z-index:1}
-.lcard .art{position:relative;z-index:1;font-size:clamp(1.2rem,42cqw,9rem);line-height:1;margin-top:-14%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
-.lcard .nm{position:absolute;bottom:5%;left:4%;right:4%;text-align:center;font:400 clamp(.5rem,10.5cqw,2.4rem)/1.05 "Alfa Slab One",Georgia,serif;z-index:1;text-transform:uppercase;letter-spacing:.01em}
-.lcard{container-type:inline-size}
-.lcard .num{font-size:12cqw}
+.lcard{position:relative;aspect-ratio:1;background:#fbf3e4;border-radius:8px;border:3px solid var(--ink);overflow:hidden;user-select:none;
+  box-shadow:inset 0 0 0 2px #fbf3e4}
+.lcard img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .diag{display:inline-grid;grid-template-columns:repeat(4,1fr);gap:2px;width:38px;height:38px}
 .diag i{background:rgba(255,255,255,.18);border-radius:2px}
 .diag i.on{background:var(--yellow)}

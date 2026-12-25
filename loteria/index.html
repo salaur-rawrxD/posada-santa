@@ -54,32 +54,24 @@ h2{font:400 1.5rem "Alfa Slab One",Georgia,serif;margin-bottom:.9rem;color:var(-
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes pulse{50%{opacity:.45;transform:scale(.9)}}
 .big{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.8rem}
-.big .lcard{height:min(70vh,780px);border-width:6px;border-radius:16px;box-shadow:inset 0 0 0 6px var(--cream),inset 0 0 0 11px var(--tint),0 0 0 4px rgba(246,201,69,.6),0 30px 80px rgba(0,0,0,.6),0 0 90px rgba(246,201,69,.35)}
-.big .lcard .art{font-size:50cqw;margin-top:-16%}
-.big .lcard .nm{font-size:10cqw}
-.big .lcard .num{font-size:11cqw}
-.big .lcard.flip .art{animation:bob 1.2s .5s ease-in-out both}
+.big .lcard{height:min(68vh,760px);border-width:6px;border-radius:18px;box-shadow:0 0 0 4px rgba(246,201,69,.6),0 30px 80px rgba(0,0,0,.6),0 0 90px rgba(246,201,69,.35)}
 @keyframes bob{40%{transform:scale(1.12) rotate(-4deg)}}
 .big .lcard.flip{animation:deal .8s cubic-bezier(.2,1.25,.35,1)}
 @keyframes deal{0%{transform:perspective(1200px) translateY(-30px) rotateY(100deg) scale(.55);opacity:0}55%{opacity:1}100%{transform:none}}
 .big .lcard.flip+.canto{animation:fadeup .6s .35s both}
 @keyframes fadeup{from{opacity:0;transform:translateY(10px)}}
 .canto{max-width:36ch;text-align:center;font-weight:800;font-style:italic;font-size:clamp(1.05rem,2.4vh,1.5rem);color:var(--cream);text-shadow:0 2px 8px rgba(0,0,0,.6);min-height:2.6em}
-.waiting{height:min(70vh,780px);aspect-ratio:5/7.4;border:5px dashed rgba(255,255,255,.25);border-radius:16px;display:grid;place-items:center;text-align:center;color:var(--muted);font-weight:900;font-size:1.5rem;padding:1rem;background:rgba(0,0,0,.2)}
+.waiting{height:min(68vh,760px);aspect-ratio:1;border:5px dashed rgba(255,255,255,.25);border-radius:16px;display:grid;place-items:center;text-align:center;color:var(--muted);font-weight:900;font-size:1.5rem;padding:1rem;background:rgba(0,0,0,.2)}
 .badge{display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.08);border-radius:999px;padding:.45rem 1rem .45rem .5rem;font-weight:900;font-size:1.05rem}
 .count{font:400 2.2rem "Alfa Slab One",Georgia,serif;color:var(--yellow)}
 .ctrls{position:relative;z-index:1;display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
 .recent{display:flex;flex-direction:column;gap:.55rem}
-.recent .lcard{width:clamp(56px,5vw,92px)}
+.recent .lcard{width:clamp(60px,5.4vw,104px)}
 .recent .lcard:first-child{outline:3px solid var(--yellow);outline-offset:2px}
 .tabla{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
-.tabla .lcard{aspect-ratio:1/1.08;border-width:2px;border-radius:5px;box-shadow:inset 0 0 0 2px var(--cream),inset 0 0 0 3px var(--tint)}
+.tabla .lcard{border-width:2px;border-radius:5px;box-shadow:none}
 .tabla .lcard.off{opacity:.16;filter:grayscale(1)}
 .tabla .lcard.last{outline:3px solid var(--yellow);outline-offset:1px}
-.tabla .lcard .nm{display:none}
-.tabla .lcard .art{margin-top:0;font-size:52cqw}
-.tabla .lcard::before{inset:12% 10%}
-.tabla .lcard .num{font-size:20cqw}
 .lbl{font-weight:900;color:var(--muted);font-size:.9rem;margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.06em}
 @media(prefers-reduced-motion:reduce){.burst,.burst::after{animation:none}}
 
@@ -187,6 +179,7 @@ h2{font:400 1.5rem "Alfa Slab One",Georgia,serif;margin-bottom:.9rem;color:var(-
 {
 const $ = id => document.getElementById(id);
 $("papel").innerHTML = "<i></i>".repeat(16);
+preloadCards();
 const LOCAL = new URLSearchParams(location.search).has("local");
 const rid = () => Array.from({length:4}, () => "ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random()*24)]).join("");
 let H = store.get("loteria-host", null);

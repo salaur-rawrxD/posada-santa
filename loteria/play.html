@@ -28,7 +28,7 @@ input:focus{border-color:var(--yellow)}
 .modeb{display:flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.08);border-radius:999px;padding:.3rem .8rem .3rem .35rem}
 .modeb .diag{width:26px;height:26px;gap:1.5px}
 .now{display:flex;align-items:center;gap:.8rem;margin:.5rem 0;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:16px;padding:.55rem .7rem;min-height:76px}
-.now .lcard{width:46px;flex:none;border-width:2px;border-radius:5px}
+.now .lcard{width:58px;flex:none;border-width:2px;border-radius:6px}
 .now .lcard.flip{animation:flip .5s cubic-bezier(.2,1.2,.4,1)}
 @keyframes flip{from{transform:rotateY(80deg)}}
 .now .txt{font-weight:800;color:var(--muted);font-size:.85rem;line-height:1.25}
@@ -98,6 +98,7 @@ input:focus{border-color:var(--yellow)}
 {
 const $ = id => document.getElementById(id);
 $("papel").innerHTML = "<i></i>".repeat(9);
+preloadCards();
 const qs = new URLSearchParams(location.search);
 let room = (qs.get("r") || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0,4);
 const KEY = "loteria-player" + (qs.get("as") || "");
