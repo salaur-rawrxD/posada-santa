@@ -172,6 +172,14 @@ kbd{background:var(--card);border:1px solid var(--line);border-radius:5px;paddin
 .fresh{text-align:center;margin-top:.9rem}
 .roundtag{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:.85rem;padding:.2rem .7rem;border-radius:99px;margin-bottom:.45rem;letter-spacing:.02em}
 .qleft{color:var(--muted);font-weight:700}
+.heroBtns{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.xmasToggle{display:flex;align-items:center;gap:.6rem;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:.55rem 1.1rem .55rem .6rem;font-weight:900;font-size:1rem;cursor:pointer;transition:border-color .2s,transform .15s}
+.xmasToggle:hover{border-color:var(--gold);transform:translateY(-2px)}
+.xmasToggle .sw{width:46px;height:26px;border-radius:99px;background:#2f7a4f;position:relative;transition:background .25s;flex:none}
+.xmasToggle .sw i{position:absolute;top:3px;left:23px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .25s cubic-bezier(.3,1.6,.5,1)}
+.xmasToggle[aria-checked=false] .sw{background:#555}
+.xmasToggle[aria-checked=false] .sw i{left:3px}
+.xmasToggle[aria-checked=false]{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -194,7 +202,10 @@ kbd{background:var(--card);border:1px solid var(--line);border-radius:5px;paddin
         <div class="turnline" id="turnline"></div>
         <div class="sub" id="subline"></div>
       </div>
-      <button class="surprise" id="surpriseBtn"><span class="die">🎲</span> Surprise Me</button>
+      <div class="heroBtns">
+        <button class="xmasToggle" id="xmasBtn" role="switch" aria-checked="true"><span class="sw"><i></i></span><span id="xmasLbl">🎄 Christmas movies on</span></button>
+        <button class="surprise" id="surpriseBtn"><span class="die">🎲</span> Surprise Me</button>
+      </div>
     </div>
     <div class="progress"><i id="prog"></i></div>
     <div class="grid" id="grid"></div>
@@ -357,7 +368,8 @@ const left = m => m.qs.length - used(m.id).length;
 const pts = m => m.bonus ? 2 : 1;
 const team = () => state.teams[state.turn % state.teams.length];
 const tag = (t, cls="who") => `<span class="${cls}" style="background:${COLORS[t.c]}">${ICONS[t.c]} ${esc(t.n)}</span>`;
-const total = MOVIES.reduce((a,m)=>a+m.qs.length,0);
+const XMAS = new Set(["four","kranks","deck","elf","santa","homealone","grinch","carol","story","polar","jingle","friday","noelle","miracle","lastholiday","homeforxmas","vacation","meangirls"]);
+const shown = () => MOVIES.filter(m => !(state.hideXmas && XMAS.has(m.id)));
 
 /* ---------- Scores ---------- */
 function renderScores(bump){
@@ -372,11 +384,14 @@ function renderScores(bump){
 function renderBoard(){
   const t = team();
   $("turnline").innerHTML = `<span class="roundtag">Round ${state.round||1}</span><br>${tag(t)}'s turn`;
-  const usedN = total - MOVIES.reduce((a,m)=>a+left(m),0);
+  const vis = shown(), total = vis.reduce((a,m)=>a+m.qs.length,0);
+  const usedN = total - vis.reduce((a,m)=>a+left(m),0);
+  $("xmasBtn").setAttribute("aria-checked", state.hideXmas ? "false" : "true");
+  $("xmasLbl").textContent = state.hideXmas ? "🎄 Christmas movies off" : "🎄 Christmas movies on";
   $("subline").textContent = usedN === total ? "Every question has been played. Hit Finish to crown the winner!" : `First team to ${TARGET} points wins the round. Tap a tile — or let fate decide.`;
   $("prog").style.width = (usedN/total*100)+"%";
   $("surpriseBtn").disabled = usedN === total;
-  $("grid").innerHTML = MOVIES.map(m => { const l = left(m); return `
+  $("grid").innerHTML = vis.map(m => { const l = left(m); return `
     <button class="card ${m.bonus?"bonus":""}" data-id="${m.id}" ${l?"":"disabled"}>
       ${m.bonus?'<span class="x2">×2</span>':""}
       <span class="em">${l?m.emoji:"✓"}</span>
@@ -512,7 +527,7 @@ $("endBtn").onclick = () => {
   $("rest").innerHTML = r.slice(3).map((t,i)=>`${i+4}. ${esc(t.n)} — ${t.p}`).join(" · ");
   $("overall").innerHTML = rnd > 1 ? "Overall after " + rnd + " rounds: " + [...state.teams].sort((a,b)=>(b.total||0)+b.p-(a.total||0)-a.p)
     .map(t=>`<b>${ICONS[t.c]} ${esc(t.n)} ${(t.total||0)+t.p}</b>`).join(" · ") : "";
-  const leftQ = MOVIES.reduce((a,m)=>a+left(m),0);
+  const leftQ = shown().reduce((a,m)=>a+left(m),0);
   $("nextRoundBtn").textContent = leftQ ? `▶ Start Round ${rnd+1}  (${leftQ} new questions left)` : "No questions left — start a brand-new game below";
   $("nextRoundBtn").disabled = !leftQ;
   $("keepBtn").classList.toggle("hidden", state.teams.some(t => t.p >= TARGET));
@@ -659,6 +674,10 @@ $("surpriseBtn").onclick = () => {
     delay *= 1.12; setTimeout(step, delay);
   };
   step();
+};
+$("xmasBtn").onclick = () => {
+  state.hideXmas = !state.hideXmas; save(); Sfx.toggle(!state.hideXmas); renderBoard();
+  toast(state.hideXmas ? "🎄 Christmas movies hidden" : "🎄 Christmas movies are back!");
 };
 $("revealBtn").onclick = reveal;
 $("skipBtn").onclick = skip;
