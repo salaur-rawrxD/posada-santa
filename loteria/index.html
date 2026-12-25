@@ -179,6 +179,7 @@ let H = store.get("loteria-host", null);
 if (!H || !H.room) H = { room: rid(), mode: "chorro", speed: 0, status: "lobby", deck: [], pos: 0, called: [], gameId: 1, winner: null };
 H.players = {}; // live list rebuilt from heartbeats
 const save = () => store.set("loteria-host", { ...H, players: undefined });
+save(); // keep the same room code across refreshes
 let timer = null, resumeTo = null;
 
 /* ---- networking ---- */
