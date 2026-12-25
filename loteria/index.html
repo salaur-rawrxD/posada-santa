@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/loteria/shared.css">
 <style>
-.wrap{position:relative;z-index:1;max-width:1800px;margin:0 auto;padding:62px 2rem 1.5rem;min-height:100vh}
+.wrap{position:relative;z-index:1;max-width:1800px;margin:0 auto;padding:62px 2rem .5rem;min-height:100vh}
 h1{font:400 clamp(3rem,7vw,6.5rem)/.95 "Alfa Slab One",Georgia,serif;color:var(--yellow);text-shadow:4px 4px 0 var(--pink),8px 8px 0 rgba(0,0,0,.35);letter-spacing:.02em}
 .sub{color:var(--muted);font-weight:800;font-size:1.15rem;margin-top:.6rem}
 .panel{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:24px;padding:1.4rem}
@@ -42,23 +42,37 @@ h2{font:400 1.5rem "Alfa Slab One",Georgia,serif;margin-bottom:.9rem;color:var(-
 .speed.on{border-color:var(--teal);background:rgba(47,184,168,.15)}
 .startrow{margin-top:1.6rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
 
-/* game */
-#game{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:2rem;align-items:start;padding-top:.6rem}
-.big{display:flex;flex-direction:column;align-items:center;gap:.8rem}
-.big .lcard{height:min(68vh,640px);border-width:5px;border-radius:14px;box-shadow:inset 0 0 0 5px var(--cream),inset 0 0 0 9px var(--tint),0 24px 60px rgba(0,0,0,.55)}
-.big .lcard.flip{animation:flip .55s cubic-bezier(.2,1.2,.4,1)}
-@keyframes flip{from{transform:perspective(900px) rotateY(85deg) scale(.9);opacity:.2}}
-.canto{max-width:34ch;text-align:center;font-weight:800;font-style:italic;font-size:clamp(1rem,2.2vh,1.35rem);color:var(--muted);min-height:2.6em}
-.waiting{height:min(68vh,640px);aspect-ratio:5/7.4;border:4px dashed var(--line);border-radius:14px;display:grid;place-items:center;text-align:center;color:var(--muted);font-weight:900;font-size:1.3rem;padding:1rem}
-.side{display:flex;flex-direction:column;gap:.8rem}
-.hud{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+/* game: the called card takes center stage */
+#game{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:2rem;align-items:center;min-height:calc(100vh - 80px);overflow:hidden;margin:0 -2rem;padding:0 2rem}
+.left{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;align-self:start;padding-top:1rem}
+.right{align-self:start;padding-top:1rem}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:1rem}
+.burst{position:absolute;left:50%;top:44%;width:150vh;height:150vh;transform:translate(-50%,-50%);z-index:0;pointer-events:none;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(246,201,69,.16) 0deg 7deg,transparent 7deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 18%,transparent 62%);animation:spin 40s linear infinite}
+.burst::after{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle,rgba(232,62,140,.45),transparent 70%);animation:pulse 2.4s ease-in-out infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes pulse{50%{opacity:.45;transform:scale(.9)}}
+.big{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.big .lcard{height:min(70vh,780px);border-width:6px;border-radius:16px;box-shadow:inset 0 0 0 6px var(--cream),inset 0 0 0 11px var(--tint),0 0 0 4px rgba(246,201,69,.6),0 30px 80px rgba(0,0,0,.6),0 0 90px rgba(246,201,69,.35)}
+.big .lcard .art{font-size:50cqw;margin-top:-16%}
+.big .lcard .nm{font-size:10cqw}
+.big .lcard .num{font-size:11cqw}
+.big .lcard.flip .art{animation:bob 1.2s .5s ease-in-out both}
+@keyframes bob{40%{transform:scale(1.12) rotate(-4deg)}}
+.big .lcard.flip{animation:deal .8s cubic-bezier(.2,1.25,.35,1)}
+@keyframes deal{0%{transform:perspective(1200px) translateY(-30px) rotateY(100deg) scale(.55);opacity:0}55%{opacity:1}100%{transform:none}}
+.big .lcard.flip+.canto{animation:fadeup .6s .35s both}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}}
+.canto{max-width:36ch;text-align:center;font-weight:800;font-style:italic;font-size:clamp(1.05rem,2.4vh,1.5rem);color:var(--cream);text-shadow:0 2px 8px rgba(0,0,0,.6);min-height:2.6em}
+.waiting{height:min(70vh,780px);aspect-ratio:5/7.4;border:5px dashed rgba(255,255,255,.25);border-radius:16px;display:grid;place-items:center;text-align:center;color:var(--muted);font-weight:900;font-size:1.5rem;padding:1rem;background:rgba(0,0,0,.2)}
 .badge{display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.08);border-radius:999px;padding:.45rem 1rem .45rem .5rem;font-weight:900;font-size:1.05rem}
-.count{font:400 1.6rem "Alfa Slab One",Georgia,serif;color:var(--yellow)}
-.ctrls{display:flex;gap:.8rem;flex-wrap:wrap}
-.recent{display:flex;gap:.6rem}
-.recent .lcard{width:clamp(48px,4.2vw,74px)}
+.count{font:400 2.2rem "Alfa Slab One",Georgia,serif;color:var(--yellow)}
+.ctrls{position:relative;z-index:1;display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+.recent{display:flex;flex-direction:column;gap:.55rem}
+.recent .lcard{width:clamp(56px,5vw,92px)}
 .recent .lcard:first-child{outline:3px solid var(--yellow);outline-offset:2px}
-.tabla{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;max-width:min(100%,84vh)}
+.tabla{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
 .tabla .lcard{aspect-ratio:1/1.08;border-width:2px;border-radius:5px;box-shadow:inset 0 0 0 2px var(--cream),inset 0 0 0 3px var(--tint)}
 .tabla .lcard.off{opacity:.16;filter:grayscale(1)}
 .tabla .lcard.last{outline:3px solid var(--yellow);outline-offset:1px}
@@ -67,6 +81,7 @@ h2{font:400 1.5rem "Alfa Slab One",Georgia,serif;margin-bottom:.9rem;color:var(-
 .tabla .lcard::before{inset:12% 10%}
 .tabla .lcard .num{font-size:20cqw}
 .lbl{font-weight:900;color:var(--muted);font-size:.9rem;margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.06em}
+@media(prefers-reduced-motion:reduce){.burst,.burst::after{animation:none}}
 
 /* top bar */
 .bar{position:fixed;top:50px;right:1rem;z-index:5;display:flex;gap:.5rem}
@@ -85,7 +100,7 @@ h2{font:400 1.5rem "Alfa Slab One",Georgia,serif;margin-bottom:.9rem;color:var(-
 .wtabla .lcard.hit{outline:4px solid var(--yellow);outline-offset:1px;animation:glow 1s ease-in-out infinite alternate}
 @keyframes glow{to{outline-color:var(--pink)}}
 .wbtns{display:flex;gap:1rem;justify-content:center;margin-top:1.4rem;flex-wrap:wrap}
-@media(max-width:1000px){#lobby,#game{grid-template-columns:1fr}.big .lcard,.waiting{height:52vh}}
+@media(max-width:1100px){#lobby{grid-template-columns:1fr}#game{grid-template-columns:auto minmax(0,1fr)}.right{grid-column:1/-1}.big .lcard,.waiting{height:60vh}}
 </style>
 </head>
 <body>
@@ -132,25 +147,24 @@ h2{font:400 1.5rem "Alfa Slab One",Georgia,serif;margin-bottom:.9rem;color:var(-
 
   <!-- Game -->
   <section id="game" class="hidden">
-    <div class="big" id="big"></div>
-    <div class="side">
-      <div class="hud">
-        <span class="badge" id="modeBadge"></span>
-        <span class="count" id="count">0 / 54</span>
-      </div>
+    <aside class="left">
+      <span class="badge" id="modeBadge"></span>
+      <span class="count" id="count">0 / 54</span>
+      <div class="lbl" style="margin-top:.6rem">Últimas cartas</div>
+      <div class="recent" id="recent"></div>
+    </aside>
+    <div class="stage">
+      <div class="burst" aria-hidden="true"></div>
+      <div class="big" id="big"></div>
       <div class="ctrls">
         <button class="btn go" id="nextBtn">Siguiente carta ▶</button>
         <button class="btn ghost" id="pauseBtn">⏸ Pausa</button>
       </div>
-      <div>
-        <div class="lbl">Últimas cartas</div>
-        <div class="recent" id="recent"></div>
-      </div>
-      <div>
-        <div class="lbl">Tabla de control</div>
-        <div class="tabla" id="tabla"></div>
-      </div>
     </div>
+    <aside class="right">
+      <div class="lbl">Tabla de control</div>
+      <div class="tabla" id="tabla"></div>
+    </aside>
   </section>
 </main>
 
@@ -256,7 +270,7 @@ function renderGame(flip){
     : `<div class="waiting">Barajando…<br>¡Prepárense!</div><div class="canto"></div>`;
   $("modeBadge").innerHTML = `${modeDiagram(H.mode)} ${MODES[H.mode].name}`;
   $("count").textContent = `${H.called.length} / 54`;
-  $("recent").innerHTML = H.called.slice(-7).reverse().map(n => cardHTML(n)).join("");
+  $("recent").innerHTML = H.called.slice(-6, -1).reverse().map(n => cardHTML(n)).join("");
   const called = new Set(H.called);
   $("tabla").innerHTML = CARDS.map(c => cardHTML(c.n, (called.has(c.n) ? "" : "off") + (c.n === cur ? " last" : ""))).join("");
   $("nextBtn").disabled = H.status !== "playing" && H.status !== "paused" || H.pos >= 54;
